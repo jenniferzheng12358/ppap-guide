@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PPAP Generator - User Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Calibri, Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #0066CC;
+            padding-bottom: 20px;
+        }
+        .title {
+            font-size: 28px;
+            font-weight: bold;
+            color: #0066CC;
+        }
+        .lang-controls {
+            display: flex;
+            gap: 10px;
+        }
+        .lang-btn {
+            padding: 8px 16px;
+            border: 2px solid #0066CC;
+            background: #F0E6F7;
+            color: #0066CC;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+        .lang-btn.active {
+            background: #0066CC;
+            color: white;
+        }
+        .lang-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        }
+        .content {
+            display: none;
+        }
+        .content.active {
+            display: block;
+        }
+        h1 {
+            color: #0066CC;
+            margin-top: 0;
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+        h2 {
+            color: #0066CC;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            border-left: 4px solid #0066CC;
+            padding-left: 15px;
+            font-size: 18px;
+        }
+        h3 {
+            color: #333;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+        .section {
+            background-color: #f9f9f9;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            border-left: 4px solid #F0E6F7;
+        }
+        .step {
+            margin: 15px 0;
+            padding-left: 20px;
+        }
+        .button-example {
+            background-color: #E0E0E0;
+            padding: 3px 8px;
+            border-radius: 3px;
+            font-weight: bold;
+            display: inline-block;
+        }
+        .note {
+            background-color: #E8F4F8;
+            padding: 15px;
+            border-left: 4px solid #0066CC;
+            margin: 15px 0;
+            border-radius: 3px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #F0E6F7;
+            color: #000;
+            font-weight: bold;
+        }
+        ul, ol {
+            margin: 10px 0;
+            padding-left: 30px;
+        }
+        li {
+            margin: 8px 0;
+        }
+        p {
+            margin: 10px 0;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+            color: #666;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="title">PPAP Generator</div>
+            <div class="lang-controls">
+                <button class="lang-btn active" onclick="switchLanguage('en')">English</button>
+                <button class="lang-btn" onclick="switchLanguage('zh')">中文</button>
+            </div>
+        </div>
+
+        <!-- English Content -->
+        <div id="content-en" class="content active">
+            <h1>PPAP Generator - User Guide</h1>
+
+            <div class="section">
+                <h2>Overview</h2>
+                <p>PPAP Generator is a one-click tool for generating comprehensive PPAP reports. It streamlines document generation with intelligent data processing and supports multiple output formats.</p>
+                <ul>
+                    <li>Smart row deletion based on typical values</li>
+                    <li>Smart column deletion with selection</li>
+                    <li>Excel file generation with formatting preserved</li>
+                    <li>FCR-Lite for PPAP automatic processing</li>
+                    <li>PDF report generation (FCR and CHAR formats)</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h2>Getting Started</h2>
+
+                <h3>Step 1: Select File</h3>
+                <div class="step">
+                    <p>Click the <span class="button-example">Select File</span> button to choose an Excel file (.xlsx) to process.</p>
+                    <div class="note">
+                        <strong>Note:</strong> Make sure the file is not open in another application before selecting it.
+                    </div>
+                </div>
+
+                <h3>Step 2: Select Worksheet</h3>
+                <div class="step">
+                    <p>After selecting a file, choose the worksheet you want to work with from the dropdown menu.</p>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>FCR-Lite for PPAP Mode</h2>
+                <p>Remove non-essential columns, keeping only the first two columns (A and B). Click <span class="button-example">Generate FCR PDF</span> to generate FCR PDF.</p>
+            </div>
+
+            <div class="section">
+                <h2>Statistical Overview Mode</h2>
+                <p>Provides intelligent row and column deletion based on your criteria.</p>
+
+                <h3>Smart Delete Rows</h3>
+                <div class="step">
+                    <ol>
+                        <li><strong>Select Columns:</strong> Choose which columns contain your data</li>
+                        <li><strong>Enter Typical Values:</strong> Input the target typical values for filtering</li>
+                        <li><strong>Click "Show Delete Rows":</strong> The system analyzes and selects rows matching your criteria</li>
+                        <li><strong>Review Selection:</strong> Check the rows listed in the selection box</li>
+                        <li><strong>Adjust if Needed:</strong> Use Select All, Clear, and Invert buttons to modify the selection</li>
+                    </ol>
+                </div>
+
+                <h3>Smart Delete Columns</h3>
+                <div class="step">
+                    <ol>
+                        <li>Check the boxes next to column names you want to delete</li>
+                        <li>Use <span class="button-example">Select All</span> to select all columns</li>
+                        <li>Use <span class="button-example">Clear</span> to deselect all columns</li>
+                        <li>Use <span class="button-example">Invert</span> to reverse your selection</li>
+                    </ol>
+                </div>
+
+                <p>Click <span class="button-example">Generate xlsx</span> to generate xlsx containing both FCR-Lite for PPAP and Statistical Overview.</p>
+                <p>Click <span class="button-example">Generate CHAR PDF</span> to generate PDF file with intelligent row and column deletion.</p>
+            </div>
+
+            <div class="section">
+                <h2>FCR-Lite & CHAR PDF Report Generation</h2>
+                <p>Generate professional PDF reports in your desired format:</p>
+                <table>
+                    <tr>
+                        <th>Option</th>
+                        <th>Description</th>
+                        <th>Use Case</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Generate FCR PDF</strong></td>
+                        <td>Generates PDF with only first two columns</td>
+                        <td>For FCR-Lite format output</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Generate CHAR PDF</strong></td>
+                        <td>Generates full PDF with all selected columns</td>
+                        <td>For complete characteristic report</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Generate xlsx</strong></td>
+                        <td>Generates cleaned Excel file</td>
+                        <td>To preserve data with formatting</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="section">
+                <h2>Tips & Best Practices</h2>
+                <ul>
+                    <li><strong>Before Processing:</strong> Always close the file in Excel or other applications</li>
+                    <li><strong>Backup Original:</strong> Keep a copy of the original file before processing</li>
+                    <li><strong>Typical Values:</strong> Ensure your typical values exist in the data for accurate filtering</li>
+                    <li><strong>Column Names:</strong> Verify column headers match expected names</li>
+                    <li><strong>Large Files:</strong> Processing may take a few moments for large files</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h2>Troubleshooting</h2>
+
+                <h3>File Cannot Be Selected</h3>
+                <p><strong>Issue:</strong> "Please Close the Selected File" error</p>
+                <p><strong>Solution:</strong> Close the file in Excel or any other application, then try again.</p>
+
+                <h3>No Rows Selected After Filtering</h3>
+                <p><strong>Issue:</strong> "Show Delete Rows" doesn't select any rows</p>
+                <p><strong>Solution:</strong> Check that your typical values exist in the data. Adjust column selections and try with different values.</p>
+
+                <h3>Generation Fails</h3>
+                <p><strong>Issue:</strong> Error during PDF or xlsx generation</p>
+                <p><strong>Solution:</strong> Check write permissions, ensure disk space is available, close any open PDF files with the same name.</p>
+            </div>
+
+            <div class="footer">
+                <p>PPAP Generator User Guide | Version 1.0</p>
+                <p>For technical support, please contact: <strong>jennifer-zheng@ti.com</strong></p>
+            </div>
+        </div>
+
+        <!-- Chinese Content -->
+        <div id="content-zh" class="content">
+            <h1>PPAP生成器 - 使用指南</h1>
+
+            <div class="section">
+                <h2>概述</h2>
+                <p>PPAP生成器是一个用于一键生成PPAP报告的快捷工具。它能简化文档生成流程，具有智能数据处理能力，支持多种输出格式。</p>
+                <ul>
+                    <li>基于典型值的智能删除行</li>
+                    <li>带选择功能的智能删除列</li>
+                    <li>保留格式的Excel文件生成</li>
+                    <li>FCR-Lite for PPAP自动处理</li>
+                    <li>PDF报表生成（FCR和CHAR格式）</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h2>快速开始</h2>
+
+                <h3>第1步：选择文件</h3>
+                <div class="step">
+                    <p>点击<span class="button-example">选择文件</span>按钮选择要处理的Excel文件（.xlsx）。</p>
+                    <div class="note">
+                        <strong>注意：</strong>选择文件前，请确保该文件未在其他应用程序中打开。
+                    </div>
+                </div>
+
+                <h3>第2步：选择工作表</h3>
+                <div class="step">
+                    <p>选择文件后，从下拉菜单中选择要处理的工作表。</p>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>FCR-Lite for PPAP模式</h2>
+                <p>删除非必要的列，仅保留前两列（A和B），点击<span class="button-example">Generate FCR PDF</span>即可生成FCR PDF。</p>
+            </div>
+
+            <div class="section">
+                <h2>Statistical Overview模式</h2>
+
+                <h3>智能删除行</h3>
+                <div class="step">
+                    <ol>
+                        <li><strong>选择列：</strong>选择包含您的数据的列</li>
+                        <li><strong>输入典型值：</strong>输入用于过滤的目标典型值</li>
+                        <li><strong>点击"显示删除行"：</strong>系统分析并选择符合您条件的行</li>
+                        <li><strong>查看选择：</strong>检查选择框中列出的行</li>
+                        <li><strong>必要时调整：</strong>使用全选、清除和反向按钮修改选择</li>
+                    </ol>
+                </div>
+
+                <h3>智能删除列</h3>
+                <div class="step">
+                    <ol>
+                        <li>勾选您要删除的列名旁边的复选框</li>
+                        <li>使用<span class="button-example">全选</span>选择所有列</li>
+                        <li>使用<span class="button-example">清除</span>取消选择所有列</li>
+                        <li>使用<span class="button-example">反向</span>反转您的选择</li>
+                    </ol>
+                </div>
+
+                <p>点击<span class="button-example">Generate xlsx</span>可以生成包含FCR-Lite for PPAP和Statistical Overview的xlsx。</p>
+                <p>点击<span class="button-example">Generate CHAR PDF</span>可以生成智能删除行和列的PDF文件。</p>
+            </div>
+
+            <div class="section">
+                <h2>FCR-Lite & CHAR PDF报表生成</h2>
+                <p>生成所需格式的专业PDF报告：</p>
+                <table>
+                    <tr>
+                        <th>选项</th>
+                        <th>说明</th>
+                        <th>使用场景</th>
+                    </tr>
+                    <tr>
+                        <td><strong>生成FCR PDF</strong></td>
+                        <td>生成仅包含前两列的PDF</td>
+                        <td>用于FCR-Lite格式输出</td>
+                    </tr>
+                    <tr>
+                        <td><strong>生成CHAR PDF</strong></td>
+                        <td>生成包含所有选定列的完整PDF</td>
+                        <td>用于完整特性报告</td>
+                    </tr>
+                    <tr>
+                        <td><strong>生成xlsx</strong></td>
+                        <td>生成已清理的Excel文件</td>
+                        <td>保留格式化的数据</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="section">
+                <h2>提示与最佳实践</h2>
+                <ul>
+                    <li><strong>处理前：</strong>始终在Excel或其他应用程序中关闭文件</li>
+                    <li><strong>备份原始文件：</strong>在处理前保留原始文件的副本</li>
+                    <li><strong>典型值：</strong>确保您的典型值存在于数据中，以便准确过滤</li>
+                    <li><strong>列名称：</strong>验证列标题与预期名称匹配</li>
+                    <li><strong>大文件：</strong>大文件处理可能需要几刻钟，请耐心等待</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h2>故障排除</h2>
+
+                <h3>无法选择文件</h3>
+                <p><strong>问题：</strong>"请关闭选定的文件"错误</p>
+                <p><strong>解决方案：</strong>在Excel或其他应用程序中关闭该文件，然后重试。</p>
+
+                <h3>过滤后未选择行</h3>
+                <p><strong>问题：</strong>"显示删除行"未选择任何行</p>
+                <p><strong>解决方案：</strong>检查您的典型值是否存在于数据中。调整列选择并尝试不同的值。</p>
+
+                <h3>生成失败</h3>
+                <p><strong>问题：</strong>PDF或xlsx生成过程中出错</p>
+                <p><strong>解决方案：</strong>检查输出文件夹权限，确保磁盘空间充足，关闭任何同名的打开PDF文件。</p>
+            </div>
+
+            <div class="footer">
+                <p>PPAP生成器用户指南 | 版本 1.0</p>
+                <p>如需技术支持，请联系：<strong>jennifer-zheng@ti.com</strong></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function switchLanguage(lang) {
+            document.getElementById('content-en').classList.remove('active');
+            document.getElementById('content-zh').classList.remove('active');
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.getElementById('content-' + lang).classList.add('active');
+            event.target.classList.add('active');
+            localStorage.setItem('ppapLang', lang);
+        }
+
+        window.addEventListener('load', function() {
+            const savedLang = localStorage.getItem('ppapLang') || 'en';
+            if (savedLang === 'zh') {
+                document.getElementById('content-en').classList.remove('active');
+                document.getElementById('content-zh').classList.add('active');
+                document.querySelectorAll('.lang-btn')[1].classList.add('active');
+                document.querySelectorAll('.lang-btn')[0].classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>
